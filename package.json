@@ -1,0 +1,59 @@
+{
+  "name": "dsh-jiangnan-garden-theme",
+  "version": "2.0.0",
+  "description": "翠微游园 · Jade Courtyard v2.0.0：DSH 原生双模式动态主题（晴昼/月夜配色、首页与对话动态园林壁纸、毛玻璃面板）。",
+  "license": "MIT",
+  "author": "meishijianong-oss",
+  "homepage": "https://github.com/meishijianong-oss/dsh-jiangnan-garden-theme#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meishijianong-oss/dsh-jiangnan-garden-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/meishijianong-oss/dsh-jiangnan-garden-theme/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-theme",
+    "deepseek-harness",
+    "deepseek",
+    "theme",
+    "jiangnan",
+    "chinese-garden",
+    "jade-courtyard"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./assets/*": "./lib/assets/*"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "lib/assets"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  }
+}

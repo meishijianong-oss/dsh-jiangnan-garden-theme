@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Jade Courtyard theme",
+    "description": "Dual-mode animated Jiangnan garden theme for DeepSeek Harness. Light and dark palettes follow the Light / Dark / System choice under Settings > General > Appearance (晴昼 · 松烟素宣 or 月夜 · 黛瓦灯影); new sessions show the painted garden-home wallpapers, conversations show gongbi chat backdrops, and cards and the composer use frosted glass. All artwork is bundled locally with no network requests. Disable this plugin on the Plugins page to return immediately to the stock appearance."
+  }
+}
