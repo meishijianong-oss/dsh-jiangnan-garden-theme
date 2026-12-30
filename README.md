@@ -77,7 +77,7 @@
 | **语法高亮** | Shiki 9 类 token + 前后景全套主题映射 |
 | **运行时** | 零依赖、纯客户端、无网络请求、无遥测 |
 | **撤回** | 插件开关即恢复默认外观，无需重启、无残留 |
-| **适配版本** | DSH `^0.3.0-rc.4`（在 Windows 桌面端 0.3.0-rc.4 实测） |
+| **适配版本** | DSH `^0.3.0-rc.4 || ^0.4.0-rc.1`（Windows 桌面端 0.3.0-rc.4 实机验证；0.4.0-rc.1 完成兼容复核并恢复启用） |
 
 ---
 
@@ -121,7 +121,7 @@
 ### 方式二：GitHub Release 预构建包（一条命令）
 
 ```sh
-dsh plugin --profile <你的 profile> add https://github.com/meishijianong-oss/dsh-jiangnan-garden-theme/releases/download/v2.0.0/dsh-jiangnan-garden-theme-2.0.0.tgz
+dsh plugin --profile <你的 profile> add https://github.com/meishijianong-oss/dsh-jiangnan-garden-theme/releases/download/v2.0.1/dsh-jiangnan-garden-theme-2.0.1.tgz
 ```
 
 `<你的 profile>` 对桌面端通常是 `desktop`。这条命令用于带有 DSH CLI 的环境；DSH Desktop 用户也可以直接使用插件市场，或参考下面的「本地目录」方式。
@@ -132,7 +132,7 @@ dsh plugin --profile <你的 profile> add https://github.com/meishijianong-oss/d
 dsh plugin --profile <你的 profile> add github:meishijianong-oss/dsh-jiangnan-garden-theme
 ```
 
-需要 DSH `0.3.0-rc.4` 或同系列更新版本（`engines.dsh = ^0.3.0-rc.4`）。
+需要 DSH `0.3.0-rc.4` 或 `0.4.0-rc.1` 起的同系列版本（`engines.dsh = ^0.3.0-rc.4 || ^0.4.0-rc.1`）。
 
 ### 方式四：本地目录（开发 / 离线）
 
@@ -160,7 +160,7 @@ dsh plugin --profile <你的 profile> add github:meishijianong-oss/dsh-jiangnan-
 
 ```text
 dsh-jiangnan-garden-theme/
-├── package.json            dsh.bundle + dsh.client 清单，engines.dsh = ^0.3.0-rc.4
+├── package.json            dsh.bundle + dsh.client 清单，engines.dsh = ^0.3.0-rc.4 || ^0.4.0-rc.1
 ├── cordis.patch.yml        插入 jiangnan-garden-theme 行
 ├── index.js                Host 端空实现（主题全在客户端）
 ├── client.js               构建产物：样式表 + ctx.theme.overrideTokens()
@@ -191,9 +191,9 @@ node build.mjs
 
 ## 兼容性与限制
 
-- **已验证**：DeepSeek Harness 桌面端 `0.3.0-rc.4`、Windows；中文界面下浅色/深色、新会话/对话页四视图、插件页与详情页、启停回退均已实测。
+- **已验证**：DeepSeek Harness 桌面端 `0.3.0-rc.4`、Windows；中文界面下浅色/深色、新会话/对话页四视图、插件页与详情页、启停回退均已实测。`0.4.0-rc.1` 兼容复核：`ctx.theme.overrideTokens`、全部 `data-*` 钩子、11 个 `--shiki-*` 与 134 个 `--dsw-*` token 均仍存在，本机插件已重新启用且覆盖层 token 正常注册。
 - **未单独验收**：macOS / Linux 视觉表现；英文界面实拍（英文 locale 文案已提供）。主题本身没有平台相关代码。
-- **版本变化**：DSH 未来版本若改动 `data-phase` 等 DOM 属性，壁纸或毛玻璃选择器可能需要随版本更新；`engines.dsh` 当前限定在 `^0.3.0-rc.4`。
+- **版本变化**：DSH 未来版本若改动 `data-phase` 等 DOM 属性，壁纸或毛玻璃选择器可能需要随版本更新；`engines.dsh` 当前声明为 `^0.3.0-rc.4 || ^0.4.0-rc.1`。
 - **范围**：画作铺在对话主栏；左侧栏、设置页、插件页与第三方插件页面继承主题语义色板，不额外铺图。第三方插件自绘的图表颜色不在控制范围。
 - **权限**：主题只写类别名、`data-*` 选择器与 CSS 变量，不发起请求、不读取会话或文件。
 
@@ -209,6 +209,6 @@ node build.mjs
 - **Frosted glass** — 12px (light) / 14px (dark) backdrop blur on the composer card and user bubbles, tuned veils for readability, theme-matched code blocks, menus, tooltips, scrollbars, diffs and JSON trees.
 - **Local, quiet, reversible** — no network requests, no telemetry, no session access, no fonts downloaded. Disabling the plugin removes every override and restores the stock appearance immediately.
 
-Tested on DSH `0.3.0-rc.4` (Windows desktop; Chinese UI). See [screenshots](assets/screenshots/home-dark.png) and the Chinese sections above for details.
+Tested on DSH `0.3.0-rc.4` (Windows desktop; Chinese UI); compatibility re-checked against `0.4.0-rc.1` (APIs, tokens and DOM hooks unchanged). Compatible with `^0.3.0-rc.4 || ^0.4.0-rc.1`. See [screenshots](assets/screenshots/home-dark.png) and the Chinese sections above for details.
 
 Licensed under the [MIT License](LICENSE).

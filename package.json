@@ -1,7 +1,7 @@
 {
   "name": "dsh-jiangnan-garden-theme",
-  "version": "2.0.0",
-  "description": "翠微游园 · Jade Courtyard v2.0.0：DSH 原生双模式动态主题（晴昼/月夜配色、首页与对话动态园林壁纸、毛玻璃面板）。",
+  "version": "2.0.1",
+  "description": "翠微游园 · Jade Courtyard v2.0.0 主题（DSH 原生适配 2.0.1）：双模式动态江南园林主题（晴昼/月夜配色、首页与对话动态园林壁纸、毛玻璃面板），兼容 DSH 0.3.0-rc.4 与 0.4.0-rc.1。",
   "license": "MIT",
   "author": "meishijianong-oss",
   "homepage": "https://github.com/meishijianong-oss/dsh-jiangnan-garden-theme#readme",
@@ -25,7 +25,7 @@
   ],
   "type": "module",
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1"
   },
   "exports": {
     ".": "./index.js",

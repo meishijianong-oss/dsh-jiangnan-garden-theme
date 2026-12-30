@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1 — 2026-12-28
+
+- Compatibility update for DeepSeek Harness **0.4.0-rc.1** (and the 0.4.x series); still supports 0.3.0-rc.4.
+- `engines.dsh` widened from `^0.3.0-rc.4` to `^0.3.0-rc.4 || ^0.4.0-rc.1`.
+- Re-checked against installed 0.4.0-rc.1 sources: `ctx.theme.overrideTokens()` and `ThemeDefinition` are unchanged; the 134 `--dsw-*` token names, 11 `--shiki-*` variables, `window.__ModuleLoader__.load` client format, package-asset route, and all `data-*` hooks used by `src/theme.css` still exist.
+- `client.js` and the four wallpaper assets are unchanged in behaviour (160 token pairs, same content fingerprints); only the manifest/docs changed.
+
 ## 2.0.0 — 2026-12-21
 
 First public release of the DeepSeek Harness native adapter for **翠微游园 · Jade Courtyard v2.0.0**.
